@@ -41,7 +41,7 @@ The following options have been renamed or changed:
 | `env`                   | *removed, see `active`*            |
 | `logger`                | *removed*                          |
 | `handleExceptions`      | `captureExceptions`                |
-| `silent`                | *removed, see `level`*             |
+| `silent`                | *removed, see `clientLogLevel`*    |
 | `exceptionsAreCritical` | *removed, see `exceptionLogLevel`* |
 
 ### Singleton access
