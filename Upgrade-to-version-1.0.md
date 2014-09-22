@@ -86,6 +86,10 @@ opbeat.captureError({
 });
 ```
 
+## Events
+
+The `connectionError` event is now just called `error`.
+
 ## Removed functionality
 
 The `opbeat.version` property have been removed. If you need access to this information, load the `package.json` file or open an issue.
