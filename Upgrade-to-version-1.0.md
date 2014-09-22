@@ -64,7 +64,7 @@ Previously you'd log HTTP request info like so:
 opbeat.captureRequestError(err, req);
 ```
 
-Now you just parse in the HTTP request object as an option to the 2nd argument ot `captureError()`:
+Now you just parse in the HTTP request object as an option to the 2nd argument of `captureError()`:
 
 ```javascript
 // new
