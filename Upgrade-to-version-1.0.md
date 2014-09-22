@@ -1,5 +1,3 @@
-# How to upgrade to version 1.0
-
 The Opbeat Node.js client version 1.0 ~~have been~~ is soon to be released and includes a lot of breaking changes. This document is a guide on how to upgrade your code if you've been using a previous version.
 
 ## Client initialisation
