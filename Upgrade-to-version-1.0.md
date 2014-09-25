@@ -44,11 +44,17 @@ The following options have been renamed or changed:
 
 ### Singleton access
 
-To access the already initialised client, you'd previously access the `opbeat.client` property. Now you'll just call the initialisation function again with no arguments:
+To access the already initialised client, you'd previously access the `opbeat.client` property. This was considered too magic so from now on this should now be handled in user-land.
+
+At Opbeat we like to create an *opbeat.js* file somewhere in our project, initialize Opbeat in there and export it:
 
 ```javascript
-// new
-var opbeat = require('opbeat')();
+// opbeat.js
+module.exports = require('opbeat')({
+  appId: '...',
+  organizationId: '...',
+  secretToken: '...'
+});
 ```
 
 ## Capturing of errors
