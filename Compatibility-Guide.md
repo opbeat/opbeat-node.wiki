@@ -12,7 +12,7 @@ Opbeat will still capture and report uncaught exceptions, but will not be able t
 
 ### Fix
 
-First you need to disable the automatic error collector in New Relic. This can be done either on the application settings page in New Relic, via the `NEW_RELIC_ERROR_COLLECTOR_ENABLED` environment variable or in your `newrelic.js` file in your app.
+You need to disable the automatic error collector in New Relic. This can be done either on the application settings page in New Relic, via the `NEW_RELIC_ERROR_COLLECTOR_ENABLED` environment variable or in your `newrelic.js` file in your app.
 
 To disable the errors programmatically, set the `error_collector.enabled` property to `false` in your `newrelic.js` file. This property isn't present by default, but you can easily add it from the snippet below:
 
