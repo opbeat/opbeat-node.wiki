@@ -42,4 +42,4 @@ There is no fix for using longjohn at the moment, so currently we do not recomme
 
 There is without a doubt more modules that will cause conflicts and we will update this list with the most popular. But if you experience any of the symptoms above, make sure Opbeat is the only module which captures and handles uncaught exceptions or manipulates the V8 stacktrace in any way.
 
-Feel free to contact us at [support@opbeat.com](mailto:support@opbeat.com) or hit "Help" when logged in if you need help with these or any other bugs you encounter :)
+Feel free to contact us at [support@opbeat.com](mailto:support@opbeat.com) or hit "Help" when logged in if you need help with these or any other issues you encounter :)
