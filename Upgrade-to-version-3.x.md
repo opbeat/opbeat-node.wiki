@@ -1,4 +1,4 @@
-The Opbeat Node.js agent version 3.0.0 have been released and includes a few breaking changes. This document is a guide on how to upgrade your code if you've been using a previous version.
+The Opbeat Node.js agent version 3.0.0 have been released and includes a few breaking changes. This document is a guide on how to upgrade your code if you've been using v1.x or v2.x. If upgrading from versions older than v1.x, please follow the [pre-1.0 upgrade guide first](https://github.com/opbeat/opbeat-node/wiki/Upgrade-to-version-1.0).
 
 ## Agent initialisation
 
