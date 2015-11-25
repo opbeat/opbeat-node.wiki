@@ -21,9 +21,11 @@ The module versions listed below are the versions which we've tested. Older or n
 
 ### `.setTransactionName(name)`
 
-By default HTTP transaction names will be composed of the HTTP method and path, e.g. `GET /foo`. If your URL's contain id's or other dynamic content, this will be included in the transaction names, e.g. `POST /users/538`. It is strongly recommended that this is avoided. Instead you should find more appropriate names for the transactions, e.g. `POST /users/{id}` or `user:update`.
+If you use Express 4.x the agent will automatically detect and group incoming HTTP requests according to the routes of the application. E.g. a request to `POST /users/3847383` will be grouped under your `POST /users/{id}` route.
 
-The Express 4.x integration automatically takes care of this fore you by naming the transactions based on the name of the routes. If you are not using Express 4.x, you can use this method to overwrite the default transaction name.
+If you do not use Express 4.x or the agent for some reason cannot detect the name of the route an HTTP request should be grouped under, the agent will group it under `METHOD unknown route`, e.g. `POST unknown route`. To manually set the desired route name, call `opbeat.setTransactionName()` with the name of the transaction while the HTTP request related to the transaction is still active.
+
+Example:
 
 ```js
 var name = "my custom transaction"
