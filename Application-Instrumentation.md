@@ -11,6 +11,7 @@ The module versions listed below are the versions which we've tested. Older or n
 | http | >0.10.x | Will trace outgoing http requests |
 | https | >0.10.x | Will trace outgoing https requests |
 | express | 4.x | Will trace incoming http requests and group them according to the route names, e.g. `/users/{id}` |
+| hapi | 9.x&nbsp;-&nbsp;11.x | Will trace incoming http requests and group them according to the route names, e.g. `/users/?` |
 | pg | 4.x | Will trace all quries |
 | mongodb-core | 1.x | Will trace all quries. A lot of higher level MongoDB modules use mongodb-core, so those should be supported as well |
 | mongodb | 2.x | Supported via mongodb-core |
@@ -21,9 +22,9 @@ The module versions listed below are the versions which we've tested. Older or n
 
 ### `.setTransactionName(name)`
 
-If you use Express 4.x the agent will automatically detect and group incoming HTTP requests according to the routes of the application. E.g. a request to `POST /users/3847383` will be grouped under your `POST /users/{id}` route.
+If you use Express 4.x or Hapi >9.x the agent will automatically detect and group incoming HTTP requests according to the routes of the application. E.g. a request to `POST /users/3847383` will be grouped under your `POST /users/{id}` route.
 
-If you do not use Express 4.x or the agent for some reason cannot detect the name of the route an HTTP request should be grouped under, the agent will group it under `METHOD unknown route`, e.g. `POST unknown route`. To manually set the desired route name, call `opbeat.setTransactionName()` with the name of the transaction while the HTTP request related to the transaction is still active.
+If you do not use Express or Hapi or the agent for some reason cannot detect the name of the route an HTTP request should be grouped under, the agent will group it under `METHOD unknown route`, e.g. `POST unknown route`. To manually set the desired route name, call `opbeat.setTransactionName()` with the name of the transaction while the HTTP request related to the transaction is still active.
 
 Example:
 
