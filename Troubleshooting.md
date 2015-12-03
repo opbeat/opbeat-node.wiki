@@ -28,6 +28,8 @@ If this is not the issue, your app dependencies might be incompatible with the O
 - If possible, your apps main js file (usually the `index.js`, `server.js` or `app.js` file)
 - Your server logs with Opbeat debugging enabled (see below for details)
 
+### Debug mode
+
 To enable agent debugging and capture enough information to be useful, perform these steps:
 
 1. Start your app with the environment variable `DEBUG=opbeat`
