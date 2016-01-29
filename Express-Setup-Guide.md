@@ -45,16 +45,21 @@ var express = require('express')
 var app = express()
 
 // your regular middleware and router
-// app.use(...)
-// app.use(...)
+app.use(...)
+app.use(...)
+app.use(...)
 
 // add the Opbeat middleware after your regular middleware
 app.use(opbeat.middleware.express())
 
-// but before any other error handler
+// ...but before any other error handler
 app.use(function (err, req, res, next) {
-  // ...
+  // custom error handling goes here
 })
 
 app.listen(3000)
 ```
+
+## Ignore 404 Not Found errors
+
+By default Express will treat http requests that doesn't match any route as an error. This is a good idea in development, but usually not something you want in production. To avoid sending "404 Not Found" errors to Opbeat, make sure you handle those **before** they reach the Opbeat middleware.
