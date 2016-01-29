@@ -85,3 +85,7 @@ app.use(function (req, res) {
 // After the 404 Not Found handler, add the Opbeat error handler
 app.use(opbeat.middleware.express())
 ```
+
+## Troubleshooting
+
+If you can't get the Opbeat agent to work as expected, please follow the [Troubleshooting Guide](https://github.com/opbeat/opbeat-node/wiki/Troubleshooting).
