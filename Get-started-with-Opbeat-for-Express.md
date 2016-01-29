@@ -2,7 +2,7 @@ This guide will show you how to configure Opbeat to work with your Express appli
 
 - [Initialization](#initialization)
 - [Express errors](#express-errors)
-- [Log errors manually](#log-errors-manually]
+- [Log errors manually](#log-errors-manually)
 - [Ignore 404 Not Found errors](#ignore-404-not-found-errors)
 - [Troubleshooting](#troubleshooting)
 
