@@ -1,3 +1,5 @@
+This guide will show you how to configure Opbeat to work with your Express application.
+
 ## Initialization
 
 It's important that the Opbeat agent is started before you require **any** other modules in your Node.js application. I.e. before `express`, before `http`, even before Babel if you use that.
