@@ -61,6 +61,18 @@ app.use(function (err, req, res, next) {
 })
 ```
 
+## Log errors manually
+
+Not all errors are thrown. If you receive an error object in a callback or create one manually, you most likely want to register it with Opbeat. Do this using the `captureError()` function:
+
+```js
+var err = new Error('Ups, something broke')
+
+opbeat.captureError(err)
+```
+
+For advanced logging of errors, including adding extra meta-data to the error, see the [Advanced usage section](https://github.com/opbeat/opbeat-node#advanced-usage) in the README.
+
 ## Ignore 404 Not Found errors
 
 By default Express will treat http requests that doesn't match any route as an error. This is a good idea in development, but usually not something you want in production. To avoid sending "404 Not Found" errors to Opbeat, make sure you handle those **before** they reach the Opbeat middleware.
