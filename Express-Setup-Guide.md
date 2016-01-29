@@ -34,7 +34,7 @@ The Opbeat agent will now monitor the performance of your Express application an
 
 ## Express errors
 
-Express works by funnelling all incoming http requests through a series of middleware (one of which being your router). If an error is either thrown synchronously inside one of the middleware functions or is passed as the first argument to the `next()` function that is given as a callback to all middleware handlers, it will be passed to the Express error handler.
+Express works by funnelling all incoming http requests through a series of middleware (one of which being your router). If an error is either thrown synchronously inside one of the middleware functions or is passed as the first argument to the middleware `next()` function, it will be passed to the Express error handler.
 
 It's recommended that you register Opbeat as an Express error handler. In the case where you have multiple Express error handlers, the Opbeat error handler should be the first in the chain to ensure that it will receive the error.
 
