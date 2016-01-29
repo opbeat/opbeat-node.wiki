@@ -29,3 +29,32 @@ var opbeat = require('opbeat').start()
 ```
 
 See all possible configuration options [in the agent README](https://github.com/opbeat/opbeat-node#configuration).
+
+The Opbeat agent will now monitor the performance of your Express application and record any uncaught exceptions.
+
+## Express errors
+
+Express works by funnelling all incoming http requests through a series of middleware (one of which being your router). If an error is either thrown synchronously inside one of the middleware functions or is passed as the first argument to the `next()` function that is given as a callback to all middleware handlers, it will be passed to the Express error handler.
+
+It's recommended that you register Opbeat as an Express error handler. In the case where you have multiple Express error handlers, the Opbeat error handler should be the first in the chain to ensure that it will receive the error.
+
+```js
+var opbeat = require('opbeat').start()
+var express = require('express')
+
+var app = express()
+
+// your regular middleware and router
+// app.use(...)
+// app.use(...)
+
+// add the Opbeat middleware after your regular middleware
+app.use(opbeat.middleware.express())
+
+// but before any other error handler
+app.use(function (err, req, res, next) {
+  // ...
+})
+
+app.listen(3000)
+```
