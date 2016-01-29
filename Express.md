@@ -11,7 +11,7 @@ var opbeat = require('opbeat').start({
 })
 ```
 
-In the above example we initialize the agent by calling the `start()` function. This function takes an optional options object used to configure the agent. Any option not supplied via the options object can instead be configured using environment variables, so if you prefer, you could instead set the following three environment variables:
+In the above example we initialize the agent by calling the `start()` function. This function takes an optional options object used to configure the agent. Any option not supplied via the options object can instead be configured using environment variables. So if you prefer, you can could set the following three environment variables:
 
 ```
 OPBEAT_APP_ID=...
@@ -25,3 +25,5 @@ And then just start the agent like so:
 // Start the Opbeat agent before any thing else in your app
 var opbeat = require('opbeat').start()
 ```
+
+See all possible configuration options [in the agent README](https://github.com/opbeat/opbeat-node#configuration).
