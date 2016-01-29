@@ -3,7 +3,7 @@
 It's important that the Opbeat agent is started before you require **any** other modules in your Node.js application. I.e. before `express`, before `http`, even before Babel if you use that.
 
 ```js
-// Start the Opbeat agent before any thing else
+// Start the Opbeat agent before any thing else in your app
 var opbeat = require('opbeat').start({
   appId: '...',
   organizationId: '...',
@@ -16,3 +16,12 @@ In the above example we initialize the agent by calling the `start()` function. 
 ```
 OPBEAT_APP_ID=...
 OPBEAT_ORGANIZATION_ID=...
+OPBEAT_SECRET_TOKEN=...
+```
+
+And then just start the agent like so:
+
+```js
+// Start the Opbeat agent before any thing else in your app
+var opbeat = require('opbeat').start()
+```
