@@ -78,7 +78,7 @@ app.use(function (req, res) {
   // that we do not call next() here as we don't want to forward the
   // request to the error handler below.
   
-  // Render the error view
+  // Send a 404 to the user
   res.status(404).send('This aren\'t the page you\'re looking for')
 })
 
