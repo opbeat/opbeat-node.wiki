@@ -1,5 +1,11 @@
 This guide will show you how to configure Opbeat to work with your Express application.
 
+- [Initialization](#initialization)
+- [Express errors](#express-errors)
+- [Log errors manually](#log-errors-manually]
+- [Ignore 404 Not Found errors](#ignore-404-not-found-errors)
+- [Troubleshooting](#troubleshooting)
+
 ## Initialization
 
 It's important that the Opbeat agent is started before you require **any** other modules in your Node.js application. I.e. before `express`, before `http`, even before Babel if you use that.
