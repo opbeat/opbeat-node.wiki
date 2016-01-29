@@ -79,7 +79,7 @@ app.use(function (req, res) {
   // request to the error handler below.
   
   // Render the error view
-  res.status(404).render('error')
+  res.status(404).send('This aren\'t the page you\'re looking for')
 })
 
 // After the 404 Not Found handler, add the Opbeat error handler
