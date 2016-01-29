@@ -1,5 +1,7 @@
 This guide will show you how to configure Opbeat to work with your Express application.
 
+**Table of Contents:**
+
 - [Initialization](#initialization)
 - [Express errors](#express-errors)
 - [Log errors manually](#log-errors-manually)
