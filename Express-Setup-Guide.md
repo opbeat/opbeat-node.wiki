@@ -11,6 +11,9 @@ var opbeat = require('opbeat').start({
   organizationId: '...',
   secretToken: '...'
 })
+
+// and then all other require statements...
+var express = require('express')
 ```
 
 In the above example we initialize the agent by calling the `start()` function. This function takes an optional options object used to configure the agent. Any option not supplied via the options object can instead be configured using environment variables. So if you prefer, you can could set the following three environment variables:
