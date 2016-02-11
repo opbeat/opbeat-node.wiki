@@ -46,7 +46,10 @@ var opbeat = require('opbeat').start()
 var app = require('express')()
 
 app.post('/', function (req, res) {
-  // `buildTrace` will only return a trace if there's an active transaction 
+  // `buildTrace` will only return a trace if there's an active transaction.
+  // If configured correctly, Opbeat will automatically instrument Express apps
+  // and start a new transaction for every incoming request. In this case the
+  // transaction will automatically be named `POST /`.
   var trace = opbeat.buildTrace()
 
   // start the trace to measure the time it takes to fetch the body
