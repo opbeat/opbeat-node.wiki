@@ -43,7 +43,7 @@ In the example below we create an Express app that tracks the time it takes to p
 
 ```js
 var opbeat = require('opbeat').start()
-var app = require('express')
+var app = require('express')()
 
 app.post('/', function (req, res) {
   // `buildTrace` will only return a trace if there's an active transaction 
