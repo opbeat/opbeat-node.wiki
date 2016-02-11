@@ -39,32 +39,59 @@ opbeat.setTransactionName(name)
 
 If you want to track and time a custom event that happens in your application during a transaction, you can add a new trace to an existing transaction.
 
-In the example below we create an Express app that tracks the time it takes to parse the JSON posted by the client:
+In the example below we create an Express app that:
+
+1. times how long it takes to receive the body of a HTTP POST or PUT request
+1. and times how long it takes to parse JSON sent by the client
 
 ```js
 var opbeat = require('opbeat').start()
 var app = require('express')()
 
-app.post('/', function (req, res) {
-  // `buildTrace` will only return a trace if there's an active transaction.
-  // If configured correctly, Opbeat will automatically instrument Express apps
-  // and start a new transaction for every incoming request. In this case the
-  // transaction will automatically be named `POST /`.
+// body reader middleware
+app.use(function (req, res, next) {
+  if (req.method !== 'POST' && req.method !== 'PUT') return next()
+
+  // `buildTrace` will only return a trace if there's an active transaction
   var trace = opbeat.buildTrace()
 
-  // start the trace to measure the time it takes to fetch the body
+  // start the trace to measure the time it takes to receive the body of the HTTP request
+  if (trace) trace.start('receiving body')
+
+  var buffers = []
+  req.on('data', function (chunk) {
+    buffers.push(chunk)
+  })
+  req.on('end', function () {
+    req.body = Buffer.concat(buffers).toString()
+
+    // end the trace after we're done loading data from the client
+    if (trace) trace.end()
+
+    next()
+  })
+})
+
+// JSON parser middleware
+app.use(function (req, res, next) {
+  if (req.headers['content-type'] !== 'application/json') return next()
+
+  var trace = opbeat.buildTrace()
+
+  // start the trace to measure the time it takes to parse the JSON
   if (trace) trace.start('parse json')
 
   try {
-    var json = JSON.parse(req.body)
+    req.json = JSON.parse(req.body)
   } catch (e) {}
 
   // when we've processed the json, stop the custom trace
   if (trace) trace.end()
 
-  // process the data and respond to the client
-  // ...
+  next()
 })
+
+// ...your route handler goes here...
 
 app.listen(3000)
 ```
