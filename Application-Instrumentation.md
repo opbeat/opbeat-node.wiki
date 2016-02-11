@@ -41,7 +41,7 @@ If you want to track and time a custom event that happens in your application du
 
 In the example below we create an Express app that:
 
-1. times how long it takes to receive the body of a HTTP POST or PUT request
+1. times how long it takes to receive the body of an HTTP POST or PUT request
 1. and times how long it takes to parse JSON sent by the client
 
 ```js
