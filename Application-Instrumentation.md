@@ -39,7 +39,7 @@ opbeat.setTransactionName(name)
 
 If you want to track and time a custom event that happens in your application during a transaction (e.g. processing large JSON bodies sent by the client), you can add a new trace to an existing transaction.
 
-In the example below, we create an Express app and create two custom traces every time a new `POST /` request comes in:
+In the example below, we create an Express app and create two custom traces every time a new `POST /` request is received by the app:
 
 1. Trace how long it takes to receive the data being sent from the client
 1. Trace how long it takes to process the JSON body sent from the client
