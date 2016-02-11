@@ -32,3 +32,58 @@ Example:
 var name = "my custom transaction"
 opbeat.setTransactionName(name)
 ```
+
+### Custom traces
+
+**Note: This API is still in beta, so it might change in upcoming versions.**
+
+If you want to track and time a custom event that happens in your application during a transaction (e.g. processing large JSON bodies sent by the client), you can add a new trace to an existing transaction.
+
+In the example below, we create an Express app and create two custom traces every time a new request comes in:
+
+1. Trace how long it takes to receive the data being sent from the client
+1. Trace how long it takes to process the JSON body sent from the client
+
+Express app example with custom traces:
+
+```js
+var opbeat = require('opbeat').start()
+var app = require('express')
+
+app.get('/', function (req, res) {
+  var buffers = []
+
+  // `buildTrace` will only return a trace if there's an active transaction 
+  var trace1 = opbeat.buildTrace()
+
+  // start one trace to measure the time it takes to fetch the body
+  if (trace1) trace1.start('read body')
+
+  req.on('data', function (chunk) {
+    buffers.push(chunk)
+  })
+
+  req.on('end', function () {
+    // when we've read the body, stop trace1
+    if (trace1) trace1.end()
+
+    var body = Buffer.concat(buffers).toString()
+
+    // start another trace to measure the time it takes to process the JSON
+    var trace2 = opbeat.buildTrace()
+    if (trace2) trace2.start('process json')
+
+    try {
+      var json = JSON.parse(body)
+    } catch (e) {}
+
+    // when we've processed the json, stop trace2
+    if (trace2) trace2.end()
+
+    // process the data and respond to the client
+    // ...
+  })
+})
+
+app.listen(3000)
+```
