@@ -11,7 +11,7 @@ The module versions listed below are the versions which we've tested. Older or n
 | http | >0.10.x | Will trace outgoing http requests |
 | https | >0.10.x | Will trace outgoing https requests |
 | express | 4.x | Will trace incoming http requests and group them according to the route names, e.g. `/users/{id}` |
-| hapi | 9.x&nbsp;-&nbsp;11.x | Will trace incoming http requests and group them according to the route names, e.g. `/users/?` |
+| hapi | 9.x&nbsp;-&nbsp;13.x | Will trace incoming http requests and group them according to the route names, e.g. `/users/?` |
 | pg | 4.x | Will trace all quries |
 | mongodb-core | 1.x | Will trace all quries. A lot of higher level MongoDB modules use mongodb-core, so those should be supported as well |
 | mongodb | 2.x | Supported via mongodb-core |
