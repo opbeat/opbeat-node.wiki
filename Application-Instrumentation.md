@@ -95,3 +95,70 @@ app.use(function (req, res, next) {
 
 app.listen(3000)
 ```
+
+### Custom transactions
+
+**Note: This API is still in beta, so it might change in upcoming versions.**
+
+Opbeat works by grouping incoming HTTP requests to your application into logical buckets. Each HTTP request is recorded in what we call a transaction. But if your application is not a regular HTTP server, Opbeat will not able to know when a transaction starts and when it ends.
+
+If  for instance your application is working as a background job processing worker or is only accepting WebSockets, you'll need to manually start and end transactions.
+
+#### `opbeat.startTransaction(name, type)`
+
+The `startTransaction` function takes two arguments:
+
+- `name` - The name of the transaction. This is the value you'll see in the list of transactions on the Performance page on opbeat.com. All transactions with the same `name` will be grouped together.
+- `type` - The type of the transaction. A string in the format `<type>.<subtype>`, e.g. `web.http`, `web.websocket` or `job.sqs`. The `type` and `subtype` value is up to you, but please use only the letters a-z and digits.
+
+A Transaction object is returned.
+
+#### Transaction
+
+##### `.result`
+
+Set this property to a numeric value similar to the HTTP status codes to indicate the result of the transaction. E.g. `200` for success or `500` if an error occurred.
+
+```js
+trans.result = 200
+```
+
+##### `.end()`
+
+Call this function to end the transaction.
+
+#### Example usage
+
+Example of a background job application polling the SQS queuing system for jobs:
+
+```js
+var opbeat = require('opbeat').start()
+var sqs = require('simple-sqs')()
+
+// listen for jobs on the queue
+var queue = sqs(queueUrl, function (msg, cb) {
+  // The SQS queue will send multiple messages using an array of records
+  msg.Body.Records.forEach(function (job) {
+    // start one new transaction for each job record received on the queue
+    var name = 'Job ' + job.type
+    var type = 'job.sqs'
+    var trans = opbeat.startTransaction(name, type)
+
+    // call the function that actually processes the job
+    processJob(job, function (err) {
+      // if the job could not be processes, set the result to a 5xx error code
+      trans.result = err ? 500 : 200 // 500 indicates error, 200 is ok
+
+      // end the transaction
+      trans.end()
+
+      cb(err)
+    })
+  })
+})
+
+queue.on('error', function (err) {
+  // in case the queue encounters an error, report it to Opbeat
+  opbeat.captureError(err)
+})
+```
