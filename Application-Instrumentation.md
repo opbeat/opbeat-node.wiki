@@ -2,9 +2,9 @@
 
 The Opbeat Node.js Agent records performance metrics for a lot of different Node.js modules. If a module is listed below, it means that we actively support it, and if you use it, it will show up on the performance graphs inside your Opbeat app.
 
-Modules not listed below will continue to work as normal, but their performance will not be tracked by the Opbeat Node.js Agent. We will continuesly add support for more and more modules.
+Modules not listed below will continue to work as normal, but their performance will not be tracked by the Opbeat Node.js Agent. We will continuously add support for more and more modules.
 
-The module versions listed below are the versions which we've tested. Older or newer versions might work as well, but have not been tested.
+The module versions listed below are the versions which we've tested. Older or newer versions might work as well but have not been tested.
 
 | Module | Version | Note |
 |--------|---------|------|
