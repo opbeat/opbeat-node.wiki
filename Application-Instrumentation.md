@@ -72,12 +72,12 @@ Opbeat works by grouping incoming HTTP requests to your application into logical
 
 If  for instance your application is working as a background job processing worker or is only accepting WebSockets, you'll need to manually start and end transactions.
 
-#### `opbeat.startTransaction(name, type)`
+#### `opbeat.startTransaction(name[, type])`
 
 The `startTransaction` function takes two arguments:
 
 - `name` - The name of the transaction. This is the value you'll see in the list of transactions on the Performance page on opbeat.com. All transactions with the same `name` will be grouped together.
-- `type` - The type of the transaction. A string in the format `<type>.<subtype>`, e.g. `web.http`, `web.websocket` or `job.sqs`. The `type` and `subtype` value is up to you, but please use only the letters a-z and digits.
+- `type` - The type of the transaction. This string is used as a key to group the transactions into different tabs on opbeat.com. It defaults to `request` if not set.
 
 A Transaction object is returned.
 
@@ -109,7 +109,7 @@ var queue = sqs(queueUrl, function (msg, cb) {
   msg.Body.Records.forEach(function (job) {
     // start one new transaction for each job record received on the queue
     var name = 'Job ' + job.type
-    var type = 'job.sqs'
+    var type = 'job'
     var trans = opbeat.startTransaction(name, type)
 
     // call the function that actually processes the job
