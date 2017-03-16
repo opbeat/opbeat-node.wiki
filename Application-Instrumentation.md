@@ -1,3 +1,4 @@
+**This page is no longer maintained and describes an old beta API. For up to date documentation see [Custom Transactions in Node.js](https://opbeat.com/docs/articles/custom-transactions-in-nodejs/) and [Custom Traces in Node.js](https://opbeat.com/docs/articles/custom-traces-in-nodejs/).**
 
 ## API (Beta)
 
